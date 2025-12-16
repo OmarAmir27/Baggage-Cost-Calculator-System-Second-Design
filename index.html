@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EgyptAir - Baggage Cost Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✈️ EGYPTAIR</h1>
+            <p>Baggage Cost Calculator System</p>
+        </div>
+
+        <div class="content">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <!-- Step 1: Passenger Information -->
+            <div class="step active" id="step1">
+                <div class="step-title">
+                    <span class="step-number">1</span>
+                    <span>Passenger Information</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" placeholder="Enter first name">
+                    <div class="error-message" id="firstNameError">Name must be at least 2 letters (letters only)</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="familyName">Family Name</label>
+                    <input type="text" id="familyName" placeholder="Enter family name">
+                    <div class="error-message" id="familyNameError">Name must be at least 2 letters (letters only)</div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn" onclick="nextStep(1)">Next →</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Passenger Type -->
+            <div class="step" id="step2">
+                <div class="step-title">
+                    <span class="step-number">2</span>
+                    <span>Select Passenger Type</span>
+                </div>
+
+                <div class="passenger-types">
+                    <div class="passenger-type" onclick="selectType(1)">
+                        <h3>Business Class</h3>
+                        <p>✓ 1 checked bag, 32 kg</p>
+                        <p>✓ 2 hand luggage pieces</p>
+                        <p>✓ 8 kg each hand luggage</p>
+                    </div>
+                    <div class="passenger-type" onclick="selectType(2)">
+                        <h3>Economy Class</h3>
+                        <p>✓ 1 checked bag, 23 kg</p>
+                        <p>✓ 1 hand luggage piece</p>
+                        <p>✓ 8 kg hand luggage</p>
+                    </div>
+                    <div class="passenger-type" onclick="selectType(3)">
+                        <h3>Business - Star Member</h3>
+                        <p>✓ 2 checked bags, 32 kg each</p>
+                        <p>✓ 2 hand luggage pieces</p>
+                        <p>✓ 8 kg each hand luggage</p>
+                    </div>
+                    <div class="passenger-type" onclick="selectType(4)">
+                        <h3>Economy - Star Member</h3>
+                        <p>✓ 2 checked bags, 23 kg each</p>
+                        <p>✓ 1 hand luggage piece</p>
+                        <p>✓ 8 kg hand luggage</p>
+                    </div>
+                    <div class="passenger-type" onclick="selectType(5)">
+                        <h3>Business - Normal Member</h3>
+                        <p>✓ 2 checked bags, 32 kg each</p>
+                        <p>✓ 1 hand luggage piece</p>
+                        <p>✓ 8 kg hand luggage</p>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="prevStep(2)">← Back</button>
+                    <button class="btn" onclick="nextStep(2)" id="nextStep2Btn" disabled>Next →</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Baggage Information -->
+            <div class="step" id="step3">
+                <div class="step-title">
+                    <span class="step-number">3</span>
+                    <span>Checked Baggage Information</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="numBags">Number of Checked Bags (0-10)</label>
+                    <input type="number" id="numBags" min="0" max="10" value="0" onchange="updateBagInputs()">
+                </div>
+
+                <div class="baggage-inputs" id="baggageInputs"></div>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="prevStep(3)">← Back</button>
+                    <button class="btn" onclick="calculateAndShow()">Calculate Cost →</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Ticket Display -->
+            <div class="step" id="step4">
+                <div class="step-title">
+                    <span class="step-number">4</span>
+                    <span>Your Ticket</span>
+                </div>
+
+                <div class="ticket" id="ticket"></div>
+
+                <div class="button-group">
+                    <button class="btn" onclick="printTicket()">🖨️ Print Ticket</button>
+                    <button class="btn" onclick="resetSystem()">Process Another Passenger</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
